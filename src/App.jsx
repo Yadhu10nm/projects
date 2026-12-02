@@ -53,7 +53,7 @@ export default function App() {
 
   const bothProjectsWhatsAppUrl = buildWhatsAppUrl({
     customMessage:
-      "Hi! I'm interested to buy BOTH projects — House Price Pred (₹1,200) and CineMatch (₹900). Please share payment & delivery details.",
+      "Hi! I'm interested to buy BOTH projects — House Price Pred (₹1,999) and CineMatch (₹1,799). Please share payment & delivery details.",
   });
 
   return (
@@ -158,15 +158,15 @@ export default function App() {
             <div className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3.5 text-center">
               <p className="text-xs font-medium text-zinc-400">House Price Pred</p>
               <p className="mt-1 font-display text-lg font-extrabold text-white">
-                ₹1,200{' '}
-                <span className="text-xs font-normal text-zinc-500 line-through">₹2,000</span>
+                ₹1,999{' '}
+                <span className="text-xs font-normal text-zinc-500 line-through">₹2,500</span>
               </p>
             </div>
             <div className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3.5 text-center">
               <p className="text-xs font-medium text-zinc-400">CineMatch AI</p>
               <p className="mt-1 font-display text-lg font-extrabold text-white">
-                ₹900{' '}
-                <span className="text-xs font-normal text-zinc-500 line-through">₹1,200</span>
+                ₹1,799{' '}
+                <span className="text-xs font-normal text-zinc-500 line-through">₹2,199</span>
               </p>
             </div>
             <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3.5 text-center">
@@ -313,7 +313,7 @@ export default function App() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-2.5 text-xs font-semibold text-zinc-200 transition hover:bg-white/10"
                 >
-                  <span>Inquire About Both (₹2,100 Total)</span>
+                  <span>Inquire About Both (₹3,798 Total)</span>
                 </a>
               </div>
             </div>
@@ -325,7 +325,7 @@ export default function App() {
       <footer className="border-t border-white/10 bg-[#05060a] py-8 text-center text-xs text-zinc-500">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p>
-            CodeVault Project Storefront • House Price Pred (₹1,200) &amp; CineMatch (₹900) •{' '}
+            CodeVault Project Storefront • House Price Pred (₹1,999) &amp; CineMatch (₹1,799) •{' '}
             <span className="text-emerald-400">More Projects Coming Soon</span> •{' '}
             <span className="text-amber-300/90">No Refund on Digital Projects</span>
           </p>

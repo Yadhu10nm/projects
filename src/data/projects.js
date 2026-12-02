@@ -26,9 +26,9 @@ export const PROJECTS = [
     tagline: 'AI-Powered Bengaluru Real Estate Marketplace & Fair Price Predictor',
     badge: 'Flagship Full-Stack + ML',
     accent: 'emerald',
-    originalPrice: 2000,
-    discountedPrice: 1200,
-    discountPercent: 40,
+    originalPrice: 2500,
+    discountedPrice: 1999,
+    discountPercent: 20,
     noRefundNotice:
       'No Refund Policy: Digital source code, trained ML models, and assets are strictly non-refundable once delivered.',
     description:
@@ -72,9 +72,9 @@ export const PROJECTS = [
     tagline: 'Hybrid ML Movie Discovery Platform Trained on MovieLens 32M',
     badge: 'Bestseller AI Recommender',
     accent: 'rose',
-    originalPrice: 1200,
-    discountedPrice: 900,
-    discountPercent: 25,
+    originalPrice: 2199,
+    discountedPrice: 1799,
+    discountPercent: 18,
     noRefundNotice:
       'No Refund Policy: Digital source code, ML artifacts, and assets are strictly non-refundable once delivered.',
     description:

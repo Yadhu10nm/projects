@@ -1,8 +1,8 @@
 # CodeVault — Project Storefront (Frontend-Only React App)
 
 A sleek, frontend-only React + Vite + Tailwind CSS storefront showcasing and selling two full-stack + ML projects:
-1. **NammaHomes (House Price Prediction)** — ₹1,200 (discounted from ₹2,000)
-2. **CineMatch (AI Movie Recommendation Platform)** — ₹900 (discounted from ₹1,200)
+1. **NammaHomes (House Price Prediction)** — ₹1,999 (discounted from ₹2,500)
+2. **CineMatch (AI Movie Recommendation Platform)** — ₹1,799 (discounted from ₹2,199)
 
 Configured for direct static deployment on **Cloudflare Pages**.
 
