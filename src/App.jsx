@@ -204,6 +204,31 @@ export default function App() {
               />
             ))}
           </div>
+
+          {/* Coming Soon Teaser */}
+          <div className="mt-8 flex flex-col items-center justify-between gap-4 rounded-2xl border border-dashed border-emerald-500/30 bg-emerald-500/[0.04] px-6 py-5 sm:flex-row">
+            <div className="flex items-center gap-3.5">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/15 text-emerald-300">
+                <Sparkles className="h-5 w-5" />
+              </div>
+              <div>
+                <p className="font-display text-base font-bold text-white">
+                  More Projects Coming Soon
+                </p>
+                <p className="text-xs text-zinc-400">
+                  New production-ready MERN, AI/ML, and Dockerized full-stack builds are currently in development.
+                </p>
+              </div>
+            </div>
+            <a
+              href={generalWhatsAppUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="shrink-0 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/20"
+            >
+              Request Custom Build
+            </a>
+          </div>
         </section>
 
         {/* What's Included Section */}
@@ -301,6 +326,7 @@ export default function App() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p>
             CodeVault Project Storefront • House Price Pred (₹1,200) &amp; CineMatch (₹900) •{' '}
+            <span className="text-emerald-400">More Projects Coming Soon</span> •{' '}
             <span className="text-amber-300/90">No Refund on Digital Projects</span>
           </p>
           <p className="mt-1">
