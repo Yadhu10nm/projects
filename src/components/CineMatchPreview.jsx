@@ -98,7 +98,7 @@ export default function CineMatchPreview({ expanded = false }) {
               onClick={() => setTab(item.id)}
               className={`rounded-md px-2 py-1 transition ${
                 tab === item.id
-                  ? 'bg-rose-600 text-white shadow-xs'
+                  ? 'bg-rose-600 text-white shadow-sm'
                   : 'text-zinc-400 hover:text-white'
               }`}
             >

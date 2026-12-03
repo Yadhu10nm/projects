@@ -103,7 +103,7 @@ export default function NammaHomesPreview({ expanded = false }) {
               onClick={() => setTab(item.id)}
               className={`rounded-md px-2 py-1 transition ${
                 tab === item.id
-                  ? 'bg-teal-700 text-white shadow-xs'
+                  ? 'bg-teal-700 text-white shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -162,7 +162,7 @@ export default function NammaHomesPreview({ expanded = false }) {
                 return (
                   <div
                     key={prop.id}
-                    className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs"
+                    className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"
                   >
                     <div className={`relative h-16 bg-gradient-to-br ${prop.gradient} p-2`}>
                       <span

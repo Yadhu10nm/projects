@@ -1,21 +1,38 @@
 <!doctype html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CodeVault — AI &amp; Full-Stack Projects</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0B0D13" media="(prefers-color-scheme: dark)" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var dark = stored
+            ? stored === 'dark'
+            : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (dark) document.documentElement.classList.add('dark');
+        } catch (error) {
+          /* ignore */
+        }
+      })();
+    </script>
+    <title>Code Vault — AI &amp; Full-Stack Projects</title>
     <meta
       name="description"
-      content="Buy complete, Dockerized AI &amp; Full-Stack projects with trained ML models, clean React frontends, Node.js backends, and full documentation."
+      content="Production-ready AI and full-stack projects with complete source code, documentation, Docker setup, tests, and setup support."
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
-      rel="stylesheet"
+    <meta property="og:title" content="Code Vault — AI & Full-Stack Projects" />
+    <meta
+      property="og:description"
+      content="Production-ready AI and full-stack projects with complete source code, documentation, Docker setup, tests, and setup support."
     />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/vault.svg" />
   </head>
-  <body class="bg-[#06070b] text-zinc-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+  <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
