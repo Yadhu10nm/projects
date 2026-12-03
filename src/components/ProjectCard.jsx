@@ -1,8 +1,9 @@
-import { ArrowRight, Tag } from 'lucide-react'
+import { ArrowRight, MessageCircle, Tag } from 'lucide-react'
 import { formatInr } from '../utils/format'
+import { whatsappLink } from '../utils/whatsapp'
 import { Action, ProjectPreview, Tag as TagPill } from './ui'
 
-export default function ProjectCard({ project, onView, onEnquire }) {
+export default function ProjectCard({ project, onView }) {
   return (
     <article className="flex h-full flex-col overflow-hidden rounded border border-line bg-paper">
       <div className="p-3 sm:p-4">
@@ -44,7 +45,16 @@ export default function ProjectCard({ project, onView, onEnquire }) {
             View details
             <ArrowRight className="size-4" aria-hidden="true" />
           </Action>
-          <Action type="button" variant="secondary" onClick={() => onEnquire(project.name)}>
+          <Action
+            as="a"
+            href={whatsappLink(
+              `Hi Code Vault, I am interested in the ${project.name} project (${formatInr(project.price)}). Please share the details and next steps.`,
+            )}
+            target="_blank"
+            rel="noreferrer"
+            variant="secondary"
+          >
+            <MessageCircle className="size-4" aria-hidden="true" />
             Enquire
           </Action>
         </div>

@@ -1,10 +1,11 @@
-import { Plus } from 'lucide-react'
+import { MessageCircle, Plus } from 'lucide-react'
 import { projects } from '../data/projects'
+import { whatsappLink } from '../utils/whatsapp'
 import { Action, Container, SectionHeading } from './ui'
 import ProjectCard from './ProjectCard'
 import Reveal from './Reveal'
 
-export default function Projects({ onView, onEnquire }) {
+export default function Projects({ onView }) {
   return (
     <section id="projects" className="border-b border-line bg-paper">
       <Container className="py-12 lg:py-16">
@@ -19,7 +20,7 @@ export default function Projects({ onView, onEnquire }) {
         <div className="mt-8 grid gap-6 lg:grid-cols-2">
           {projects.map((project, index) => (
             <Reveal key={project.id} delay={index * 80} className="h-full">
-              <ProjectCard project={project} onView={onView} onEnquire={onEnquire} />
+              <ProjectCard project={project} onView={onView} />
             </Reveal>
           ))}
         </div>
@@ -39,7 +40,17 @@ export default function Projects({ onView, onEnquire }) {
               </p>
             </div>
           </div>
-          <Action as="a" href="#contact" variant="secondary" className="w-full sm:w-auto">
+          <Action
+            as="a"
+            href={whatsappLink(
+              'Hi Code Vault, I would like to ask about custom work. Here are my requirements:',
+            )}
+            target="_blank"
+            rel="noreferrer"
+            variant="secondary"
+            className="w-full sm:w-auto"
+          >
+            <MessageCircle className="size-4" aria-hidden="true" />
             Ask about custom work
           </Action>
         </Reveal>

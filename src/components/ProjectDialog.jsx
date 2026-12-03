@@ -1,9 +1,10 @@
 import { useEffect, useRef } from 'react'
-import { AlertTriangle, CheckCircle2, X } from 'lucide-react'
+import { AlertTriangle, CheckCircle2, MessageCircle, X } from 'lucide-react'
 import { formatInr } from '../utils/format'
+import { whatsappLink } from '../utils/whatsapp'
 import { Action, ProjectPreview, Tag } from './ui'
 
-export default function ProjectDialog({ project, onClose, onEnquire }) {
+export default function ProjectDialog({ project, onClose }) {
   const dialogRef = useRef(null)
 
   useEffect(() => {
@@ -139,12 +140,15 @@ export default function ProjectDialog({ project, onClose, onEnquire }) {
 
             <div className="mt-6 flex flex-wrap gap-2">
               <Action
-                type="button"
-                onClick={() => {
-                  onEnquire(project.name)
-                  onClose()
-                }}
+                as="a"
+                href={whatsappLink(
+                  `Hi Code Vault, I would like to request the ${project.name} project (${formatInr(project.price)}). Please share the next steps.`,
+                )}
+                target="_blank"
+                rel="noreferrer"
+                onClick={onClose}
               >
+                <MessageCircle className="size-4" aria-hidden="true" />
                 Request this project
               </Action>
               <Action type="button" variant="secondary" onClick={onClose}>

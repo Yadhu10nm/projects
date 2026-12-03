@@ -1,5 +1,6 @@
-import { Minus, Plus } from 'lucide-react'
+import { MessageCircle, Minus, Plus } from 'lucide-react'
 import { faqs } from '../data/faqs'
+import { whatsappLink } from '../utils/whatsapp'
 import { Action, Container, SectionHeading } from './ui'
 import Reveal from './Reveal'
 
@@ -15,7 +16,14 @@ export default function Faq() {
               description="Short answers to the things students ask most often."
             />
             <div className="mt-6">
-              <Action as="a" href="#contact" variant="secondary">
+              <Action
+                as="a"
+                href={whatsappLink('Hi Code Vault, I have a question about your projects.')}
+                target="_blank"
+                rel="noreferrer"
+                variant="secondary"
+              >
+                <MessageCircle className="size-4" aria-hidden="true" />
                 Ask directly
               </Action>
             </div>

@@ -22,12 +22,12 @@ export const faqs = [
   {
     question: 'Can you customise the project?',
     answer:
-      'Yes. Branding, UI changes, extra features, and deployment help can be quoted separately. Share your requirements through the contact form and I will respond with scope and pricing.',
+      'Yes. Branding, UI changes, extra features, and deployment help can be quoted separately. Share your requirements on WhatsApp and I will respond with scope and pricing.',
   },
   {
     question: 'How is payment handled?',
     answer:
-      'Payment is arranged directly on WhatsApp after we agree on the project and package. Online checkout is not enabled, so enquiries start through WhatsApp or email.',
+      'Payment is arranged directly on WhatsApp after we agree on the project and package. Online checkout is not enabled, so all enquiries start through WhatsApp.',
   },
   {
     question: 'How long does delivery take?',

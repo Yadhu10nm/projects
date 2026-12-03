@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Lock, Menu, MessageCircle, Moon, Sun, X } from 'lucide-react'
 import { site } from '../config/site'
+import { whatsappLink } from '../utils/whatsapp'
 import { Container } from './ui'
 
-const whatsappHref = `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(
-  'Hi Code Vault, I am interested in your projects.',
-)}`
+const whatsappHref = whatsappLink('Hi Code Vault, I am interested in your projects.')
 
 function getInitialDark() {
   if (typeof document === 'undefined') return false
@@ -67,10 +66,11 @@ export default function Navbar() {
             href={whatsappHref}
             target="_blank"
             rel="noreferrer"
-            className="hidden h-8 items-center gap-2 rounded border border-transparent bg-brand px-3 text-sm font-medium text-white hover:bg-brand/90 sm:inline-flex"
+            aria-label="Chat with Code Vault on WhatsApp"
+            className="inline-flex h-8 items-center gap-2 rounded border border-transparent bg-brand px-2.5 text-sm font-medium text-white hover:bg-brand/90 sm:px-3"
           >
             <MessageCircle className="size-4" aria-hidden="true" />
-            WhatsApp
+            <span className="hidden sm:inline">WhatsApp</span>
           </a>
 
           <button

@@ -12,36 +12,6 @@ import ProjectDialog from './components/ProjectDialog'
 
 export default function App() {
   const [activeProject, setActiveProject] = useState(null)
-  const [enquiry, setEnquiry] = useState({ project: '', package: '', version: 0 })
-
-  function scrollToContact() {
-    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      ? 'auto'
-      : 'smooth'
-
-    window.setTimeout(() => {
-      document.getElementById('contact')?.scrollIntoView({ block: 'start', behavior })
-    }, 50)
-  }
-
-  function handleEnquire(projectName) {
-    setEnquiry((previous) => ({
-      project: projectName || '',
-      package: previous.package,
-      version: previous.version + 1,
-    }))
-    setActiveProject(null)
-    scrollToContact()
-  }
-
-  function handlePackageSelect(packageName) {
-    setEnquiry((previous) => ({
-      project: previous.project,
-      package: packageName,
-      version: previous.version + 1,
-    }))
-    scrollToContact()
-  }
 
   return (
     <>
@@ -56,21 +26,17 @@ export default function App() {
 
       <main id="main">
         <Hero />
-        <Projects onView={setActiveProject} onEnquire={handleEnquire} />
+        <Projects onView={setActiveProject} />
         <Included />
         <Process />
-        <Pricing onSelect={handlePackageSelect} />
+        <Pricing />
         <Faq />
-        <Contact enquiry={enquiry} />
+        <Contact />
       </main>
 
       <Footer />
 
-      <ProjectDialog
-        project={activeProject}
-        onClose={() => setActiveProject(null)}
-        onEnquire={handleEnquire}
-      />
+      <ProjectDialog project={activeProject} onClose={() => setActiveProject(null)} />
     </>
   )
 }

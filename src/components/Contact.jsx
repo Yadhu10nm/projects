@@ -1,14 +1,15 @@
 import { useState } from 'react'
-import { CheckCircle2, Clock, Mail, MapPin, MessageCircle, Send } from 'lucide-react'
+import { CheckCircle2, Clock, MapPin, MessageCircle, Send } from 'lucide-react'
 import { site } from '../config/site'
 import { packages } from '../data/packages'
 import { projects } from '../data/projects'
+import { whatsappLink } from '../utils/whatsapp'
 import { Action, Container, SectionHeading } from './ui'
 import Reveal from './Reveal'
 
-const whatsappHref = `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(
+const whatsappHref = whatsappLink(
   'Hi Code Vault, I would like to enquire about a project.',
-)}`
+)
 
 function ContactRow({ icon: Icon, label, value, href, external = false }) {
   const inner = (
@@ -58,7 +59,7 @@ function Field({ label, htmlFor, error, className = '', children }) {
   )
 }
 
-function EnquiryForm({ defaults }) {
+function EnquiryForm() {
   const [errors, setErrors] = useState({})
   const [sent, setSent] = useState(false)
 
@@ -73,12 +74,6 @@ function EnquiryForm({ defaults }) {
       nextErrors.name = 'Enter your name.'
     }
 
-    if (!String(values.email || '').trim()) {
-      nextErrors.email = 'Enter your email address.'
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(values.email))) {
-      nextErrors.email = 'Enter a valid email address.'
-    }
-
     if (!String(values.message || '').trim()) {
       nextErrors.message = 'Tell me what you need.'
     }
@@ -91,8 +86,9 @@ function EnquiryForm({ defaults }) {
     }
 
     const lines = [
+      'Hi Code Vault, I would like to enquire.',
+      '',
       `Name: ${values.name}`,
-      `Email: ${values.email}`,
       `Phone / WhatsApp: ${values.phone || 'Not provided'}`,
       `College / company: ${values.college || 'Not provided'}`,
       `Project: ${values.project || 'Not sure yet'}`,
@@ -103,10 +99,7 @@ function EnquiryForm({ defaults }) {
       values.message,
     ]
 
-    const subject = `Project enquiry: ${values.project || 'Code Vault'}`
-    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(
-      subject,
-    )}&body=${encodeURIComponent(lines.join('\n'))}`
+    window.open(whatsappLink(lines.join('\n')), '_blank', 'noopener,noreferrer')
     setSent(true)
   }
 
@@ -123,7 +116,7 @@ function EnquiryForm({ defaults }) {
     >
       <h3 className="text-body font-bold text-ink">Project enquiry</h3>
       <p className="mt-2 text-sm leading-relaxed text-copy">
-        Fill this in and your email app will open with the details ready to send.
+        Fill this in and WhatsApp will open with the details ready to send.
       </p>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -140,19 +133,6 @@ function EnquiryForm({ defaults }) {
           />
         </Field>
 
-        <Field label="Email" htmlFor="email" error={errors.email}>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            placeholder="you@example.com"
-            aria-invalid={Boolean(errors.email)}
-            aria-describedby={errors.email ? 'email-error' : undefined}
-            className={inputClass(errors.email)}
-          />
-        </Field>
-
         <Field label="Phone / WhatsApp" htmlFor="phone">
           <input
             id="phone"
@@ -164,7 +144,7 @@ function EnquiryForm({ defaults }) {
           />
         </Field>
 
-        <Field label="College / company" htmlFor="college">
+        <Field label="College / company" htmlFor="college" className="sm:col-span-2">
           <input
             id="college"
             name="college"
@@ -176,12 +156,7 @@ function EnquiryForm({ defaults }) {
         </Field>
 
         <Field label="Project" htmlFor="project">
-          <select
-            id="project"
-            name="project"
-            defaultValue={defaults.project || ''}
-            className={inputClass(false)}
-          >
+          <select id="project" name="project" defaultValue="" className={inputClass(false)}>
             <option value="">Not sure yet</option>
             {projects.map((project) => (
               <option key={project.id} value={project.name}>
@@ -192,12 +167,7 @@ function EnquiryForm({ defaults }) {
         </Field>
 
         <Field label="Package" htmlFor="package">
-          <select
-            id="package"
-            name="package"
-            defaultValue={defaults.package || ''}
-            className={inputClass(false)}
-          >
+          <select id="package" name="package" defaultValue="" className={inputClass(false)}>
             <option value="">Not sure yet</option>
             {packages.map((pkg) => (
               <option key={pkg.id} value={pkg.name}>
@@ -238,7 +208,7 @@ function EnquiryForm({ defaults }) {
       </div>
 
       <Action type="submit" className="mt-6 w-full">
-        Send enquiry
+        Send on WhatsApp
         <Send className="size-4" aria-hidden="true" />
       </Action>
 
@@ -248,14 +218,15 @@ function EnquiryForm({ defaults }) {
           className="mt-4 flex items-start gap-2 rounded border border-line bg-muted p-3 text-sm text-copy"
         >
           <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden="true" />
-          Your email app should open with the enquiry. If it did not, email {site.email} directly.
+          WhatsApp should open with your enquiry. If it did not, message {site.whatsappDisplay}{' '}
+          directly.
         </p>
       ) : null}
     </form>
   )
 }
 
-export default function Contact({ enquiry }) {
+export default function Contact() {
   return (
     <section id="contact" className="border-t border-line bg-muted">
       <Container className="py-12 lg:py-16">
@@ -263,7 +234,7 @@ export default function Contact({ enquiry }) {
           <SectionHeading
             eyebrow="Contact"
             title="Tell me which project you need."
-            description="Share the project, package, and any custom requirements. I will reply with scope, price, and next steps."
+            description="Share the project, package, and any custom requirements on WhatsApp. I will reply with scope, price, and next steps."
           />
         </Reveal>
 
@@ -273,12 +244,6 @@ export default function Contact({ enquiry }) {
               <h3 className="text-body font-bold text-ink">Direct contact</h3>
 
               <ul className="mt-4 flex flex-col gap-4">
-                <ContactRow
-                  icon={Mail}
-                  label="Email"
-                  value={site.email}
-                  href={`mailto:${site.email}`}
-                />
                 <ContactRow
                   icon={MessageCircle}
                   label="WhatsApp"
@@ -292,15 +257,15 @@ export default function Contact({ enquiry }) {
 
               <div className="mt-6 rounded border border-line bg-muted p-4">
                 <p className="text-sm leading-relaxed text-copy">
-                  No online checkout yet. We confirm scope, package, and payment directly before
-                  delivery.
+                  No online checkout yet. We confirm scope, package, and payment directly on
+                  WhatsApp before delivery.
                 </p>
               </div>
             </div>
           </Reveal>
 
           <Reveal delay={80} className="lg:col-span-7">
-            <EnquiryForm key={enquiry.version} defaults={enquiry} />
+            <EnquiryForm />
           </Reveal>
         </div>
       </Container>

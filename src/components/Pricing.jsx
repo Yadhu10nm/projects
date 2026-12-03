@@ -1,10 +1,11 @@
-import { Check } from 'lucide-react'
+import { Check, MessageCircle } from 'lucide-react'
 import { packages } from '../data/packages'
 import { formatInr } from '../utils/format'
+import { whatsappLink } from '../utils/whatsapp'
 import { Action, Container, SectionHeading } from './ui'
 import Reveal from './Reveal'
 
-export default function Pricing({ onSelect }) {
+export default function Pricing() {
   return (
     <section id="pricing" className="border-b border-line bg-muted">
       <Container className="py-12 lg:py-16">
@@ -78,11 +79,16 @@ export default function Pricing({ onSelect }) {
                   </ul>
 
                   <Action
-                    type="button"
+                    as="a"
+                    href={whatsappLink(
+                      `Hi Code Vault, I would like to request the ${pkg.name} package (starting at ${formatInr(pkg.price)}). Please share the next steps.`,
+                    )}
+                    target="_blank"
+                    rel="noreferrer"
                     variant={highlighted ? 'inverse' : 'primary'}
                     className="mt-6 w-full"
-                    onClick={() => onSelect(pkg.name)}
                   >
+                    <MessageCircle className="size-4" aria-hidden="true" />
                     Request {pkg.name}
                   </Action>
                 </article>

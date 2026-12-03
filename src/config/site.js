@@ -1,6 +1,5 @@
 export const site = {
   brand: 'Code Vault',
-  email: 'hello@codevault.dev',
   whatsappNumber: '918111835438',
   whatsappDisplay: '+91 81118 35438',
   location: 'Bengaluru, India · Remote support',

@@ -1,5 +1,6 @@
-import { ArrowRight, CheckCircle2, Layers } from 'lucide-react'
+import { ArrowRight, CheckCircle2, Layers, MessageCircle } from 'lucide-react'
 import { site } from '../config/site'
+import { whatsappLink } from '../utils/whatsapp'
 import { Action, Container } from './ui'
 
 const vaultItems = [
@@ -34,7 +35,14 @@ export default function Hero() {
               Browse projects
               <ArrowRight className="size-4" aria-hidden="true" />
             </Action>
-            <Action as="a" href="#contact" variant="secondary">
+            <Action
+              as="a"
+              href={whatsappLink('Hi Code Vault, I would like to talk about a project.')}
+              target="_blank"
+              rel="noreferrer"
+              variant="secondary"
+            >
+              <MessageCircle className="size-4" aria-hidden="true" />
               Talk to me
             </Action>
           </div>
